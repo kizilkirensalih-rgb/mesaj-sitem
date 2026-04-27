@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paylaşılabilir Mesaj</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      text-align: center;
+      background: #1e1e1e;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.5);
+      width: 340px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+      border: none;
+      border-radius: 8px;
+      outline: none;
+    }
+    button {
+      margin-top: 10px;
+      padding: 10px 15px;
+      border: none;
+      border-radius: 8px;
+      background: #4caf50;
+      color: white;
+      cursor: pointer;
+    }
+    .copy-btn {
+      background: #2196f3;
+      margin-left: 5px;
+    }
+    .message {
+      margin-top: 20px;
+      font-size: 18px;
+      word-wrap: break-word;
+    }
+    .link {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #aaa;
+      word-break: break-all;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Mesajını Yaz</h2>
+    <input type="text" id="inputMessage" placeholder="Mesajını buraya yaz...">
+    <button onclick="generateLink()">Link Oluştur</button>
+    <button class="copy-btn" onclick="copyLink()">Kopyala</button>
+    <div class="message" id="output"></div>
+    <div class="link" id="linkOutput"></div>
+  </div>
+
+  <script>
+    let currentLink = "";
+
+    function generateLink() {
+      const message = document.getElementById('inputMessage').value;
+      const encoded = encodeURIComponent(message);
+      const url = window.location.href.split('?')[0] + '?msg=' + encoded;
+      currentLink = url;
+      document.getElementById('linkOutput').textContent = url;
+      document.getElementById('output').textContent = message;
+    }
+
+    function copyLink() {
+      if (!currentLink) {
+        alert("Önce link oluştur!");
+        return;
+      }
+      navigator.clipboard.writeText(currentLink)
+        .then(() => alert("Link kopyalandı!"))
+        .catch(() => alert("Kopyalama başarısız!"));
+    }
+
+    function readMessageFromURL() {
+      const params = new URLSearchParams(window.location.search);
+      const msg = params.get('msg');
+      if (msg) {
+        const decoded = decodeURIComponent(msg);
+        document.getElementById('output').textContent = decoded;
+      }
+    }
+
+    readMessageFromURL();
+  </script>
+</body>
+</html>
